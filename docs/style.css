@@ -1,529 +1,438 @@
-/* ========================================
-   Deno JUCE Project Generator - Documentation
-   ======================================== */
+/* Deno JUCE Project Generator - documentation */
 
 :root {
-    --primary-color: #70c0ba;
-    --primary-dark: #4a9a94;
-    --secondary-color: #1a1a2e;
-    --accent-color: #f7df1e;
-    --text-color: #333;
-    --text-light: #666;
-    --bg-color: #ffffff;
-    --bg-alt: #f8f9fa;
-    --border-color: #e1e4e8;
-    --code-bg: #2d2d2d;
-    --success-color: #28a745;
-    --warning-color: #ffc107;
+    --accent: #70c0ba;
+    --accent-strong: #0b6b63;
+
+    --fg: #1f2328;
+    --fg-muted: #59636e;
+    --bg: #ffffff;
+    --bg-subtle: #f5f7f8;
+    --border: #dde3e8;
+    --link: var(--accent-strong);
+
+    --ink: #12151b;          /* header / footer / terminal */
+    --ink-2: #0b0d11;
+    --ink-border: #2a303a;
+    --ink-fg: #e6edf3;
+    --ink-muted: #8b95a3;
+
+    --note-border: #c99a2e;
+    --note-bg: #fdf8ec;
+
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
 }
 
-* {
-    margin: 0;
-    padding: 0;
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fg: #e6edf3;
+        --fg-muted: #9198a1;
+        --bg: #161a21;
+        --bg-subtle: #1c2129;
+        --border: #2d333d;
+        --link: var(--accent);
+        --note-border: #9e7a26;
+        --note-bg: #211d14;
+    }
+}
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1rem;
+}
+
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-    line-height: 1.6;
-    color: var(--text-color);
-    background-color: var(--bg-color);
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--fg);
+    background: var(--bg);
 }
 
-.container {
-    max-width: 1100px;
+.page {
+    max-width: 52rem;
     margin: 0 auto;
-    padding: 0 20px;
-}
-
-/* ========================================
-   Header / Hero
-   ======================================== */
-
-.hero {
-    background: linear-gradient(135deg, var(--secondary-color) 0%, #16213e 100%);
-    color: white;
-    padding: 80px 20px;
-    text-align: center;
-}
-
-.hero h1 {
-    font-size: 2.8rem;
-    margin-bottom: 15px;
-    font-weight: 700;
-}
-
-.hero .tagline {
-    font-size: 1.4rem;
-    opacity: 0.9;
-    margin-bottom: 30px;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 15px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-/* ========================================
-   Buttons
-   ======================================== */
-
-.btn {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-.btn-primary {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-}
-
-.btn-primary:hover {
-    background-color: var(--primary-dark);
-    transform: translateY(-2px);
-}
-
-.btn-secondary {
-    background-color: transparent;
-    color: white;
-    border: 2px solid white;
-}
-
-.btn-secondary:hover {
-    background-color: white;
-    color: var(--secondary-color);
-}
-
-/* ========================================
-   Navigation
-   ======================================== */
-
-.navbar {
-    background-color: var(--bg-alt);
-    border-bottom: 1px solid var(--border-color);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.navbar ul {
-    list-style: none;
-    display: flex;
-    gap: 5px;
-    padding: 15px 0;
-}
-
-.navbar a {
-    color: var(--text-color);
-    text-decoration: none;
-    padding: 8px 16px;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-}
-
-.navbar a:hover {
-    background-color: var(--border-color);
-}
-
-.navbar a.active {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-}
-
-.navbar .lang-switcher {
-    margin-left: auto;
-}
-
-.navbar .lang-switcher a {
-    background-color: var(--secondary-color);
-    color: white;
-    font-weight: 600;
-    border: 1px solid var(--border-color);
-}
-
-/* ========================================
-   Main Content
-   ======================================== */
-
-main {
-    padding: 40px 20px 60px;
-}
-
-section {
-    margin-bottom: 50px;
-}
-
-h2 {
-    font-size: 1.8rem;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--primary-color);
-    color: var(--secondary-color);
-}
-
-h3 {
-    font-size: 1.3rem;
-    margin: 25px 0 15px;
-    color: var(--secondary-color);
-}
-
-h4 {
-    font-size: 1.1rem;
-    margin: 20px 0 10px;
-    color: var(--text-color);
-}
-
-p {
-    margin-bottom: 15px;
-}
-
-ul, ol {
-    margin-left: 25px;
-    margin-bottom: 15px;
-}
-
-li {
-    margin-bottom: 8px;
-}
-
-code {
-    background-color: var(--bg-alt);
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-family: 'Fira Code', 'Consolas', monospace;
-    font-size: 0.9em;
-}
-
-pre {
-    margin: 15px 0;
-    border-radius: 8px;
-    overflow-x: auto;
-}
-
-pre code {
-    background: none;
-    padding: 0;
+    padding: 0 1.25rem;
 }
 
 a {
-    color: var(--primary-dark);
+    color: var(--link);
+    text-underline-offset: 2px;
 }
 
-a:hover {
-    text-decoration: underline;
+strong {
+    font-weight: 600;
 }
 
-/* ========================================
-   Feature Grid
-   ======================================== */
+/* ========== Masthead (dark band) ========== */
 
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
+.masthead {
+    position: relative;
+    background: var(--ink);
+    color: var(--ink-fg);
+    padding-bottom: 6.5rem;
+    overflow: hidden;
 }
 
-.feature-card {
-    background-color: var(--bg-alt);
-    padding: 25px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    transition: transform 0.2s, box-shadow 0.2s;
+.masthead::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.5rem;
+    height: 72px;
+    background: url("wave.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
 }
 
-.feature-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+.masthead a {
+    color: inherit;
 }
 
-.feature-icon {
-    font-size: 2.5rem;
-    margin-bottom: 15px;
-}
-
-.feature-card h3 {
-    margin: 0 0 10px;
-    font-size: 1.1rem;
-}
-
-.feature-card p {
-    margin: 0;
-    color: var(--text-light);
-    font-size: 0.95rem;
-}
-
-/* ========================================
-   Code Tabs
-   ======================================== */
-
-.code-tabs {
+.site-header {
     display: flex;
-    gap: 5px;
-    margin-bottom: 0;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    font-size: 0.875rem;
 }
 
-.tab-btn {
-    padding: 8px 16px;
-    border: none;
-    background-color: var(--bg-alt);
-    border-radius: 6px 6px 0 0;
+.site-name {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.site-header nav a {
+    color: var(--ink-muted);
+    text-decoration: none;
+}
+
+.site-header nav a:hover {
+    color: var(--ink-fg);
+}
+
+.intro {
+    padding-top: 3.5rem;
+}
+
+h1 {
+    font-size: 2.6rem;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+}
+
+.lead {
+    max-width: 38rem;
+    margin: 0 0 2rem;
+    font-size: 1.125rem;
+    color: #b9c2cd;
+}
+
+.lead code {
+    color: var(--ink-fg);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--ink-border);
+}
+
+/* ========== Terminal ========== */
+
+.terminal {
+    background: var(--ink-2);
+    border: 1px solid var(--ink-border);
+    border-radius: 8px;
+    color: var(--ink-fg);
+    overflow: hidden;
+}
+
+.terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--ink-border);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.terminal-bar .spacer {
+    flex: 1;
+}
+
+.type-tab {
+    padding: 0.25rem 0.75rem;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 5px;
     cursor: pointer;
-    font-size: 0.9rem;
-    transition: background-color 0.2s;
 }
 
-.tab-btn:hover {
-    background-color: var(--border-color);
+.type-tab:hover {
+    color: var(--ink-fg);
 }
 
-.tab-btn.active {
-    background-color: var(--code-bg);
-    color: white;
+.type-tab[aria-selected="true"] {
+    color: var(--ink-fg);
+    border-color: var(--ink-border);
+    background: rgba(112, 192, 186, 0.1);
 }
 
-.tab-content {
-    display: none;
+.terminal pre {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: var(--ink-fg);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.tab-content.active {
-    display: block;
+/* ========== Main content ========== */
+
+main {
+    padding-top: 1rem;
 }
 
-.tab-content pre {
-    margin-top: 0;
-    border-radius: 0 8px 8px 8px;
+h2 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    margin: 3.5rem 0 1.1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
 }
 
-/* ========================================
-   Code Block with Copy Button
-   ======================================== */
+h2 .anchor {
+    margin-right: 0.4rem;
+    font-family: var(--mono);
+    font-weight: 400;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+h2 .anchor:hover {
+    color: var(--accent-strong);
+}
+
+h3 {
+    font-size: 1.05rem;
+    margin: 2rem 0 0.6rem;
+}
+
+h3 .step {
+    margin-right: 0.4rem;
+    font-family: var(--mono);
+    color: var(--fg-muted);
+}
+
+p,
+ul,
+ol,
+table,
+pre {
+    margin: 0 0 1rem;
+}
+
+ul,
+ol {
+    padding-left: 1.5rem;
+}
+
+li + li {
+    margin-top: 0.25rem;
+}
+
+/* ========== Code ========== */
+
+code,
+pre {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    font-variant-ligatures: none;
+}
+
+:not(pre) > code {
+    padding: 0.1em 0.35em;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+td code {
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
+pre {
+    padding: 0.9rem 1.1rem;
+    background: var(--ink);
+    color: var(--ink-fg);
+    border: 1px solid var(--ink-border);
+    border-radius: 8px;
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+pre .prompt {
+    color: var(--accent);
+    user-select: none;
+}
+
+pre .comment {
+    color: var(--ink-muted);
+}
+
+.code-label {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    font-family: var(--mono);
+    color: var(--fg-muted);
+}
 
 .code-block {
     position: relative;
 }
 
 .code-block pre {
-    margin: 0;
+    padding-right: 4.75rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .copy-btn {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    background-color: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #ccc;
-    padding: 4px 10px;
-    border-radius: 4px;
-    cursor: pointer;
+    top: 0.55rem;
+    right: 0.55rem;
+    padding: 0.2rem 0.65rem;
+    font: inherit;
     font-size: 0.75rem;
-    transition: all 0.2s ease;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 1px solid var(--ink-border);
+    border-radius: 5px;
+    cursor: pointer;
 }
 
-.copy-btn:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: #fff;
-}
-
+.copy-btn:hover,
 .copy-btn.copied {
-    background-color: var(--success-color);
-    color: white;
-    border-color: var(--success-color);
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
-/* ========================================
-   Options Table
-   ======================================== */
+.terminal-bar .copy-btn {
+    position: static;
+}
+
+/* ========== Tables ========== */
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 0 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.table-wrap table {
+    margin: 0;
+}
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 15px 0;
+    font-size: 0.925rem;
 }
 
-th, td {
-    padding: 12px 15px;
+th,
+td {
+    padding: 0.55rem 0.9rem;
     text-align: left;
-    border: 1px solid var(--border-color);
+    vertical-align: top;
 }
 
 th {
-    background-color: var(--secondary-color);
-    color: white;
-}
-
-tr:nth-child(even) {
-    background-color: var(--bg-alt);
-}
-
-.options-table code {
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fg-muted);
     white-space: nowrap;
 }
 
-/* ========================================
-   Tech List
-   ======================================== */
-
-.tech-list {
-    list-style: none;
-    margin-left: 0;
+tbody tr + tr td {
+    border-top: 1px solid var(--border);
 }
 
-.tech-list li {
-    padding: 15px;
-    background-color: var(--bg-alt);
-    border-radius: 6px;
-    margin-bottom: 10px;
-    border-left: 4px solid var(--primary-color);
+/* ========== Note ========== */
+
+.note {
+    padding: 1.1rem 1.35rem;
+    background: var(--note-bg);
+    border-left: 3px solid var(--note-border);
+    border-radius: 0 6px 6px 0;
 }
 
-.tech-list a {
-    margin-left: 10px;
-    font-size: 0.9rem;
-}
-
-/* ========================================
-   Plugin Formats
-   ======================================== */
-
-.format-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.format-card {
-    background-color: var(--bg-alt);
-    padding: 20px;
-    border-radius: 8px;
-    text-align: center;
-    border: 1px solid var(--border-color);
-}
-
-.format-card .format-icon {
-    font-size: 2rem;
-    margin-bottom: 10px;
-}
-
-.format-card h4 {
-    margin: 0 0 5px;
-}
-
-.format-card p {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--text-light);
-}
-
-/* ========================================
-   Notice Box
-   ======================================== */
-
-.notice-box {
-    background-color: #fff8e1;
-    border: 1px solid #ffe082;
-    border-left: 4px solid var(--warning-color);
-    border-radius: 6px;
-    padding: 20px 25px;
-    margin: 15px 0;
-}
-
-.notice-box p {
-    margin-bottom: 12px;
-}
-
-.notice-box p:last-child {
+.note > :last-child {
     margin-bottom: 0;
 }
 
-.notice-box ul {
-    margin-bottom: 12px;
-    margin-left: 20px;
+/* ========== Footer ========== */
+
+.site-footer {
+    margin-top: 5rem;
+    padding: 2rem 0 2.5rem;
+    background: var(--ink);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
 }
 
-.notice-box li {
-    margin-bottom: 6px;
+.site-footer p {
+    margin: 0 0 0.25rem;
 }
 
-.notice-box a {
-    color: var(--primary-dark);
-    font-weight: 500;
+.site-footer a {
+    color: var(--ink-fg);
 }
 
-/* ========================================
-   Footer
-   ======================================== */
+/* ========== Small screens ========== */
 
-footer {
-    background-color: var(--secondary-color);
-    color: white;
-    padding: 30px 20px;
-    text-align: center;
-}
-
-footer p {
-    margin: 5px 0;
-    opacity: 0.9;
-}
-
-footer a {
-    color: var(--primary-color);
-}
-
-/* ========================================
-   Responsive
-   ======================================== */
-
-@media (max-width: 768px) {
-    .hero h1 {
-        font-size: 2rem;
+@media (max-width: 600px) {
+    .intro {
+        padding-top: 2.25rem;
     }
 
-    .hero .tagline {
-        font-size: 1.1rem;
+    h1 {
+        font-size: 1.9rem;
     }
 
-    .navbar ul {
-        flex-wrap: wrap;
-        justify-content: center;
+    .lead {
+        font-size: 1rem;
     }
 
-    h2 {
-        font-size: 1.5rem;
+    .type-tab {
+        padding: 0.25rem 0.5rem;
+        white-space: nowrap;
     }
 
-    table {
-        font-size: 0.85rem;
-    }
-
-    th, td {
-        padding: 8px 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero {
-        padding: 50px 15px;
-    }
-
-    .hero h1 {
-        font-size: 1.7rem;
-    }
-
-    .btn {
-        padding: 10px 20px;
-        font-size: 0.9rem;
-    }
-
-    pre {
-        font-size: 0.8rem;
+    .type-tab[aria-selected="true"]::before {
+        margin-right: 0.3rem;
     }
 }

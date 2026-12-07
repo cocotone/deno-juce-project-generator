@@ -4,349 +4,197 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deno JUCE Project Generator</title>
+    <meta name="description" content="deno run 一行で、JUCE のオーディオプラグイン・デスクトップ GUI アプリ・CLI アプリのプロジェクトを生成します。">
+    <link rel="alternate" hreflang="en" href="../en/index.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
 </head>
 <body>
-    <header class="hero">
-        <div class="container">
+<div class="masthead">
+    <div class="page">
+        <header class="site-header">
+            <a class="site-name" href="index.html">deno-juce-project-generator</a>
+            <nav>
+                <a href="../en/index.html" lang="en">English</a>
+                <a href="https://github.com/cocotone/deno-juce-project-generator">GitHub</a>
+            </nav>
+        </header>
+
+        <section class="intro">
             <h1>Deno JUCE Project Generator</h1>
-            <p class="tagline">URL一行でJUCEオーディオプラグインプロジェクトを生成</p>
-            <div class="hero-buttons">
-                <a href="#quick-start" class="btn btn-primary">Quick Start</a>
-                <a href="https://github.com/cocotone/deno-juce-project-generator" class="btn btn-secondary">GitHub</a>
-            </div>
-        </div>
-    </header>
+            <p class="lead"><code>deno run</code> 一行で、すぐにビルドできる JUCE プロジェクト（オーディオプラグイン、デスクトップ GUI アプリ、CLI アプリ）を生成します。Deno 以外のインストールは不要です。</p>
 
-    <nav class="navbar">
-        <div class="container">
-            <ul>
-                <li><a href="index.html" class="active">Home</a></li>
-                <li class="lang-switcher"><a href="../en/index.html">EN</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <main class="container">
-        <section id="overview">
-            <h2>Overview</h2>
-            <p>
-                このツールは、DenoのURL実行機能を活用したJUCEオーディオプラグインプロジェクトジェネレータです。
-                URLを指定して<code>deno run</code>するだけで、すぐに使えるJUCEプラグインプロジェクトが生成されます。
-                JUCEフレームワークはプロジェクト生成時にGitHubから自動的にクローンされます。
-            </p>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🎹</div>
-                    <h3>JUCEオーディオプラグイン</h3>
-                    <p>VST3、AU、Standaloneプラグインに加え、デスクトップGUIアプリやCLIアプリのプロジェクトもモダンなCMakeセットアップで生成します。</p>
+            <div class="terminal">
+                <div class="terminal-bar" role="tablist" aria-label="プロジェクトの種類">
+                    <button class="type-tab" type="button" role="tab" data-type="plugin" aria-selected="true">プラグイン</button>
+                    <button class="type-tab" type="button" role="tab" data-type="gui" aria-selected="false">GUI アプリ</button>
+                    <button class="type-tab" type="button" role="tab" data-type="cli" aria-selected="false">CLI アプリ</button>
+                    <span class="spacer"></span>
+                    <button class="copy-btn" type="button" data-copy>Copy</button>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🚀</div>
-                    <h3>インストール不要</h3>
-                    <p>Denoさえあれば、URLから直接実行できます。ツールのインストールは不要です。</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔧</div>
-                    <h3>型安全なビルドシステム</h3>
-                    <p>TypeScriptで書かれたビルドスクリプトにより、型安全なビルド自動化を実現します。</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🌍</div>
-                    <h3>クロスプラットフォーム</h3>
-                    <p>Windows、macOS、Linuxで同じスクリプトが動作します。</p>
-                </div>
+                <pre><span class="prompt">$ </span><code id="generate-cmd">deno run --allow-read --allow-write --allow-run --allow-net --allow-env https://raw.githubusercontent.com/cocotone/deno-juce-project-generator/main/generator/generate.ts --name "MyAudioPlugin" --author "Your Name" --output ./my-audio-plugin --with-git</code></pre>
             </div>
         </section>
+    </div>
+</div>
 
-        <section id="plugin-formats">
-            <h2>生成されるプラグインフォーマット</h2>
-            <div class="format-grid">
-                <div class="format-card">
-                    <div class="format-icon">🎛️</div>
-                    <h4>VST3</h4>
-                    <p>Windows, macOS, Linux</p>
-                </div>
-                <div class="format-card">
-                    <div class="format-icon">🍎</div>
-                    <h4>AU (Audio Unit)</h4>
-                    <p>macOSのみ</p>
-                </div>
-                <div class="format-card">
-                    <div class="format-icon">🖥️</div>
-                    <h4>Standalone</h4>
-                    <p>全プラットフォーム</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="juce-license">
-            <h2>JUCEライセンスに関する注意</h2>
-            <div class="notice-box">
-                <p><strong>重要:</strong> <a href="https://juce.com/">JUCE</a> は Raw Material Software Limited が所有する商用/オープンソースフレームワークです。</p>
-                <p>このジェネレータを使用する際は、JUCEのライセンス条項を遵守する必要があります：</p>
-                <ul>
-                    <li><strong>個人/小規模商用利用:</strong> <a href="https://juce.com/legal/juce-8-licence/">JUCE Starter license</a> の下で無料で使用可能（年間収益$20,000まで、商用製品のリリース可）</li>
-                    <li><strong>教育利用:</strong> <a href="https://juce.com/legal/juce-8-licence/">JUCE Educational license</a> の下で無料で使用可能（大学・学校・認定オンラインコースでの教育目的に限定、商用利用不可）</li>
-                    <li><strong>商用利用:</strong> 年間収益$20,000超の場合、JUCEの商用ライセンス（Indie: $300,000まで / Pro: 無制限）が必要</li>
-                    <li><strong>オープンソース:</strong> AGPLv3の下で利用可能</li>
-                </ul>
-                <p>このジェネレータで作成したプラグインを配布する前に、<a href="https://juce.com/legal/juce-8-licence/">JUCEライセンス</a> を確認してください。</p>
-                <p>このジェネレータはプロジェクト生成時に <a href="https://github.com/juce-framework/JUCE">https://github.com/juce-framework/JUCE</a> からJUCEをクローンします。JUCEフレームワーク自体はこのリポジトリには含まれていません。</p>
-            </div>
-        </section>
-
+<div class="page">
+    <main>
         <section id="quick-start">
-            <h2>Quick Start</h2>
+            <h2><a class="anchor" href="#quick-start">#</a>クイックスタート</h2>
+            <p>CMake プロジェクトを書き出し、JUCE を <code>External/JUCE</code> にクローンし、Windows・macOS・Linux で同じように動く TypeScript のビルドスクリプトを追加します。</p>
 
-            <h3>Step 1: Denoをインストール</h3>
-            <p>まだDenoをインストールしていない場合：</p>
-
-            <div class="code-tabs">
-                <button class="tab-btn active" data-tab="mac">macOS/Linux</button>
-                <button class="tab-btn" data-tab="win">Windows</button>
-            </div>
-            <div class="tab-content active" id="mac">
-                <pre><code class="language-bash">curl -fsSL https://deno.land/install.sh | sh</code></pre>
-            </div>
-            <div class="tab-content" id="win">
-                <pre><code class="language-powershell">irm https://deno.land/install.ps1 | iex</code></pre>
-            </div>
-
-            <h3>Step 2: プラグインプロジェクトを生成</h3>
+            <h3><span class="step">1.</span>Deno をインストール</h3>
+            <p class="code-label">macOS / Linux</p>
             <div class="code-block">
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <pre><code class="language-bash">deno run --allow-read --allow-write --allow-run --allow-net --allow-env https://raw.githubusercontent.com/cocotone/deno-juce-project-generator/main/generator/generate.ts --name "MyAudioPlugin" --author "Your Name" --output ./my-audio-plugin --with-git</code></pre>
+                <button class="copy-btn" type="button" data-copy>Copy</button>
+                <pre><code><span class="prompt">$ </span>curl -fsSL https://deno.land/install.sh | sh</code></pre>
+            </div>
+            <p class="code-label">Windows (PowerShell)</p>
+            <div class="code-block">
+                <button class="copy-btn" type="button" data-copy>Copy</button>
+                <pre><code><span class="prompt">&gt; </span>irm https://deno.land/install.ps1 | iex</code></pre>
             </div>
 
-            <h3>Step 3: ビルド & 実行</h3>
-            <pre><code class="language-bash">cd my-audio-plugin
-deno task build        # プラグインをビルド
-deno task run          # Standaloneアプリを実行</code></pre>
-                <p>デスクトップGUIアプリは <code>--type gui</code>、コンソールアプリは <code>--type cli</code> を指定します。</p>
+            <h3><span class="step">2.</span>プロジェクトを生成</h3>
+            <p><a href="#">ページ上部</a>のコマンドを実行します。タブでプラグイン・GUI アプリ・CLI アプリを切り替えられます。スクリプトを信頼できる場合は、<code>-A</code> で全権限をまとめて許可できます。</p>
+            <div class="code-block">
+                <button class="copy-btn" type="button" data-copy>Copy</button>
+                <pre><code><span class="prompt">$ </span>deno run -A https://raw.githubusercontent.com/cocotone/deno-juce-project-generator/main/generator/generate.ts -n "MyAudioPlugin" -a "Your Name" -o ./my-audio-plugin --with-git</code></pre>
+            </div>
+
+            <h3><span class="step">3.</span>ビルドして実行</h3>
+            <pre><code><span class="prompt">$ </span>cd <span data-out-dir>my-audio-plugin</span>
+<span class="prompt">$ </span>deno task build   <span class="comment"># Release ビルド</span>
+<span class="prompt">$ </span>deno task run     <span class="comment"># Standalone（plugin）またはアプリ（gui / cli）を実行</span></code></pre>
+            <p>CLI アプリでは、<code>--</code> 以降の引数が実行ファイルに渡されます: <code>deno task run -- --help</code></p>
+        </section>
+
+        <section id="project-types">
+            <h2><a class="anchor" href="#project-types">#</a>プロジェクトの種類</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>種類</th><th>CMake 関数</th><th>ソースファイル</th><th>出力</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>plugin</code>（既定）</td><td><code>juce_add_plugin</code></td><td><code>PluginProcessor.*</code>, <code>PluginEditor.*</code></td><td>VST3 / AU / Standalone</td></tr>
+                        <tr><td><code>gui</code></td><td><code>juce_add_gui_app</code></td><td><code>Main.cpp</code>, <code>MainComponent.*</code></td><td>デスクトップアプリ</td></tr>
+                        <tr><td><code>cli</code></td><td><code>juce_add_console_app</code></td><td><code>Main.cpp</code></td><td>コンソール実行ファイル</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>プラグインフォーマット: VST3（Windows・macOS・Linux）、AU（macOS のみ）、Standalone（全プラットフォーム）。</p>
         </section>
 
         <section id="options">
-            <h2>コマンドオプション</h2>
-            <div class="options-table">
+            <h2><a class="anchor" href="#options">#</a>オプション</h2>
+            <div class="table-wrap">
                 <table>
                     <thead>
-                        <tr>
-                            <th>オプション</th>
-                            <th>短縮形</th>
-                            <th>デフォルト</th>
-                            <th>説明</th>
-                        </tr>
+                        <tr><th>オプション</th><th>短縮形</th><th>既定値</th><th>説明</th></tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td><code>--type</code></td>
-                            <td><code>-t</code></td>
-                            <td>plugin</td>
-                            <td>プロジェクトの種類: plugin、gui（デスクトップアプリ）、cli（コンソールアプリ）</td>
-                        </tr>
-                        <tr>
-                            <td><code>--name</code></td>
-                            <td><code>-n</code></td>
-                            <td>MyPlugin / MyApp / MyCli</td>
-                            <td>プロジェクト名</td>
-                        </tr>
-                        <tr>
-                            <td><code>--author</code></td>
-                            <td><code>-a</code></td>
-                            <td>Your Name</td>
-                            <td>作者/会社名</td>
-                        </tr>
-                        <tr>
-                            <td><code>--version</code></td>
-                            <td><code>-v</code></td>
-                            <td>0.0.1</td>
-                            <td>プラグインバージョン</td>
-                        </tr>
-                        <tr>
-                            <td><code>--output</code></td>
-                            <td><code>-o</code></td>
-                            <td>(プロジェクト名)</td>
-                            <td>出力ディレクトリ</td>
-                        </tr>
-                        <tr>
-                            <td><code>--manufacturer-code</code></td>
-                            <td></td>
-                            <td>Manu</td>
-                            <td>4文字のメーカーコード（pluginのみ）</td>
-                        </tr>
-                        <tr>
-                            <td><code>--plugin-code</code></td>
-                            <td></td>
-                            <td>Plug</td>
-                            <td>4文字のプラグインコード（pluginのみ）</td>
-                        </tr>
-                        <tr>
-                            <td><code>--juce-tag</code></td>
-                            <td></td>
-                            <td>master</td>
-                            <td>JUCEのgitタグ/ブランチ</td>
-                        </tr>
-                        <tr>
-                            <td><code>--vs-version</code></td>
-                            <td></td>
-                            <td>(自動検出)</td>
-                            <td>Visual Studioバージョン: 2019, 2022, または 2026（Windowsのみ）</td>
-                        </tr>
-                        <tr>
-                            <td><code>--with-git</code></td>
-                            <td></td>
-                            <td>false</td>
-                            <td>Gitリポジトリを初期化</td>
-                        </tr>
+                        <tr><td><code>--type</code></td><td><code>-t</code></td><td>plugin</td><td>プロジェクトの種類: <code>plugin</code>、<code>gui</code>、<code>cli</code></td></tr>
+                        <tr><td><code>--name</code></td><td><code>-n</code></td><td>MyPlugin / MyApp / MyCli</td><td>プロジェクト名</td></tr>
+                        <tr><td><code>--author</code></td><td><code>-a</code></td><td>Your Name</td><td>作者名または会社名</td></tr>
+                        <tr><td><code>--version</code></td><td><code>-v</code></td><td>0.0.1</td><td>プロジェクトのバージョン</td></tr>
+                        <tr><td><code>--output</code></td><td><code>-o</code></td><td>（プロジェクト名）</td><td>出力ディレクトリ</td></tr>
+                        <tr><td><code>--manufacturer-code</code></td><td></td><td>Manu</td><td>4 文字のメーカーコード（plugin のみ）</td></tr>
+                        <tr><td><code>--plugin-code</code></td><td></td><td>Plug</td><td>4 文字のプラグインコード（plugin のみ）</td></tr>
+                        <tr><td><code>--juce-tag</code></td><td></td><td>master</td><td>クローンする JUCE の git タグまたはブランチ</td></tr>
+                        <tr><td><code>--vs-version</code></td><td></td><td>（自動検出）</td><td>Visual Studio のバージョン: 2019、2022、2026（Windows のみ）</td></tr>
+                        <tr><td><code>--with-git</code></td><td></td><td>false</td><td>git リポジトリを初期化する</td></tr>
+                        <tr><td><code>--help</code></td><td><code>-h</code></td><td></td><td>ヘルプを表示</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Windows では <code>vswhere.exe</code> でインストール済みの最新の Visual Studio を検出します。検出できない場合は Visual Studio 2022 を使います。</p>
+        </section>
+
+        <section id="generated-structure">
+            <h2><a class="anchor" href="#generated-structure">#</a>生成されるファイル</h2>
+<pre><code>my-audio-plugin/
+├── CMakeLists.txt       <span class="comment"># CMake 設定</span>
+├── deno.json            <span class="comment"># Deno タスク</span>
+├── build.ts             <span class="comment"># ビルドスクリプト</span>
+├── build.config.ts      <span class="comment"># ビルド設定</span>
+├── cmake-file-api.ts    <span class="comment"># CMake File API 連携</span>
+├── cmake-types.ts       <span class="comment"># TypeScript 型定義</span>
+├── .gitignore
+├── External/
+│   └── JUCE/            <span class="comment"># 生成時にクローン</span>
+└── Source/
+    ├── PluginProcessor.h
+    ├── PluginProcessor.cpp
+    ├── PluginEditor.h
+    └── PluginEditor.cpp</code></pre>
+            <p><code>--type gui</code> では <code>Source/</code> に <code>Main.cpp</code>、<code>MainComponent.h</code>、<code>MainComponent.cpp</code> が入ります。<code>--type cli</code> では <code>Main.cpp</code> のみです。</p>
+        </section>
+
+        <section id="build-tasks">
+            <h2><a class="anchor" href="#build-tasks">#</a>ビルドタスク</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>タスク</th><th>説明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>deno task build</code></td><td>Release モードでビルド</td></tr>
+                        <tr><td><code>deno task build:debug</code></td><td>Debug モードでビルド</td></tr>
+                        <tr><td><code>deno task clean</code></td><td>ビルドディレクトリを削除</td></tr>
+                        <tr><td><code>deno task rebuild</code></td><td>クリーンしてからビルド</td></tr>
+                        <tr><td><code>deno task run</code></td><td>ビルドして Standalone（plugin）またはアプリ（gui / cli）を実行</td></tr>
+                        <tr><td><code>deno task run:debug</code></td><td><code>run</code> を Debug モードで実行</td></tr>
+                        <tr><td><code>deno task format</code></td><td>TypeScript ファイルを整形</td></tr>
+                        <tr><td><code>deno task lint</code></td><td>TypeScript ファイルを lint</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <section id="generated-structure">
-            <h2>生成されるプロジェクト構造</h2>
-            <pre><code class="language-text">&lt;plugin-name&gt;/
-├── CMakeLists.txt          # JUCEプラグイン用CMake設定
-├── deno.json               # Denoタスク設定
-├── build.ts                # ビルドスクリプト (TypeScript/Deno)
-├── build.config.ts         # ビルド設定
-├── cmake-file-api.ts       # CMake File API統合
-├── cmake-types.ts          # TypeScript型定義
-├── .gitignore
-├── External/
-│   └── JUCE/               # JUCEフレームワーク (git clone)
-└── Source/
-    ├── PluginProcessor.h   # オーディオプロセッサヘッダー
-    ├── PluginProcessor.cpp # オーディオプロセッサ実装
-    ├── PluginEditor.h      # プラグインエディタ (GUI) ヘッダー
-    └── PluginEditor.cpp    # プラグインエディタ実装</code></pre>
-        </section>
-
-        <section id="build-tasks">
-            <h2>利用可能なビルドタスク</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>タスク</th>
-                        <th>説明</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><code>deno task build</code></td>
-                        <td>Releaseモードでビルド</td>
-                    </tr>
-                    <tr>
-                        <td><code>deno task build:debug</code></td>
-                        <td>Debugモードでビルド</td>
-                    </tr>
-                    <tr>
-                        <td><code>deno task clean</code></td>
-                        <td>ビルドディレクトリを削除</td>
-                    </tr>
-                    <tr>
-                        <td><code>deno task rebuild</code></td>
-                        <td>クリーンして再ビルド</td>
-                    </tr>
-                    <tr>
-                        <td><code>deno task run</code></td>
-                        <td>ビルドしてStandaloneを実行</td>
-                    </tr>
-                    <tr>
-                        <td><code>deno task run:debug</code></td>
-                        <td>DebugビルドしてStandaloneを実行</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
         <section id="requirements">
-            <h2>必要条件</h2>
-            <ul class="tech-list">
+            <h2><a class="anchor" href="#requirements">#</a>必要環境</h2>
+            <ul>
+                <li><a href="https://deno.land/">Deno</a> 1.40 以上</li>
+                <li><a href="https://cmake.org/">CMake</a> 3.22 以上</li>
+                <li><a href="https://git-scm.com/">Git</a>（JUCE のクローンに使用）</li>
                 <li>
-                    <strong>Deno</strong> - v1.40以上
-                    <a href="https://deno.land/">deno.land</a>
-                </li>
-                <li>
-                    <strong>CMake</strong> - 3.22以上
-                    <a href="https://cmake.org/">cmake.org</a>
-                </li>
-                <li>
-                    <strong>Git</strong> - JUCEのクローン用
-                    <a href="https://git-scm.com/">git-scm.com</a>
-                </li>
-                <li>
-                    <strong>C++コンパイラ</strong>
+                    C++ コンパイラ
                     <ul>
-                        <li>Windows: Visual Studio 2019, 2022, または 2026</li>
+                        <li>Windows: Visual Studio 2019、2022、2026</li>
                         <li>macOS: Xcode Command Line Tools</li>
-                        <li>Linux: GCC 8+ または Clang 8+</li>
+                        <li>Linux: GCC 8 以上または Clang 8 以上</li>
                     </ul>
                 </li>
             </ul>
         </section>
 
-        <section id="technologies">
-            <h2>使用技術</h2>
-            <ul class="tech-list">
-                <li>
-                    <strong>JUCE</strong> - オーディオアプリケーション用クロスプラットフォームC++フレームワーク
-                    <a href="https://juce.com/">juce.com</a>
-                </li>
-                <li>
-                    <strong>Deno</strong> - セキュアなTypeScript/JavaScriptランタイム
-                    <a href="https://deno.land/">deno.land</a>
-                </li>
-                <li>
-                    <strong>dax</strong> - Denoのクロスプラットフォームシェルツール
-                    <a href="https://jsr.io/@david/dax">jsr.io/@david/dax</a>
-                </li>
-                <li>
-                    <strong>CMake</strong> - クロスプラットフォームビルドシステム
-                    <a href="https://cmake.org/">cmake.org</a>
-                </li>
-            </ul>
+        <section id="juce-license">
+            <h2><a class="anchor" href="#juce-license">#</a>JUCE のライセンス</h2>
+            <div class="note">
+                <p><a href="https://juce.com/">JUCE</a> は Raw Material Software Limited が所有しており、独自のライセンス条項があります。このリポジトリに JUCE は含まれておらず、ジェネレータが生成時に <a href="https://github.com/juce-framework/JUCE">github.com/juce-framework/JUCE</a> からクローンします。生成したプロジェクトは JUCE のライセンスに従う必要があります。</p>
+                <ul>
+                    <li><strong>Starter</strong>（無料）: 年間収益 $20,000 まで。商用リリース可。</li>
+                    <li><strong>Educational</strong>（無料）: 大学・学校・認定オンラインコースでの教育目的に限る。商用利用不可。</li>
+                    <li><strong>Indie / Pro</strong>（有料）: 年間収益 $20,000 超で必要。Indie は $300,000 まで、Pro は上限なし。</li>
+                    <li><strong>AGPLv3</strong>: オープンソースとして利用する場合。</li>
+                </ul>
+                <p>生成したプロジェクトを配布する前に <a href="https://juce.com/legal/juce-8-licence/">JUCE 8 licence</a> を確認してください。</p>
+            </div>
         </section>
     </main>
+</div>
 
-    <footer>
-        <div class="container">
-            <p>
-                <a href="https://github.com/cocotone/deno-juce-project-generator">GitHub Repository</a> |
-                BSD 3-Clause License
-            </p>
-        </div>
-    </footer>
+<footer class="site-footer">
+    <div class="page">
+        <p><a href="https://github.com/cocotone/deno-juce-project-generator">cocotone/deno-juce-project-generator</a> &middot; BSD 3-Clause License</p>
+        <p><a href="https://juce.com/">JUCE</a>、<a href="https://deno.land/">Deno</a>、<a href="https://jsr.io/@david/dax">dax</a>、<a href="https://cmake.org/">CMake</a> を使用しています。</p>
+    </div>
+</footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-powershell.min.js"></script>
-    <script>
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tabId = btn.dataset.tab;
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                btn.classList.add('active');
-                document.getElementById(tabId).classList.add('active');
-            });
-        });
-
-        function copyCode(btn) {
-            const codeBlock = btn.parentElement.querySelector('code');
-            const text = codeBlock.textContent;
-            navigator.clipboard.writeText(text).then(() => {
-                btn.textContent = 'Copied!';
-                btn.classList.add('copied');
-                setTimeout(() => {
-                    btn.textContent = 'Copy';
-                    btn.classList.remove('copied');
-                }, 2000);
-            });
-        }
-    </script>
+<script src="../site.js"></script>
 </body>
 </html>
