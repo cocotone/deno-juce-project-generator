@@ -45,9 +45,9 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ============== Platform settings ==============
-# Xcode 15 linker workaround
+# Xcode 15 linker workaround (Xcode 16 and later do not need it, and Xcode 27 ignores -ld_classic)
 if (CMAKE_CXX_COMPILER_ID MATCHES "AppleClang")
-    if (NOT CMAKE_CXX_COMPILER_VERSION VERSION_LESS "15.0")
+    if (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL "15.0" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS "16.0")
         add_compile_definitions(JUCE_SILENCE_XCODE_15_LINKER_WARNING=1)
         set(CMAKE_EXE_LINKER_FLAGS "-Wl,-ld_classic" CACHE INTERNAL "")
     endif ()
@@ -57,7 +57,7 @@ if(APPLE)
     if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
         # iOS configuration
         message(STATUS "Configuring for iOS")
-        set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum OS X deployment version" FORCE)
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum OS X deployment version" FORCE)
 
         # iOS architectures (device + simulator)
         set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE INTERNAL "")
@@ -68,7 +68,7 @@ if(APPLE)
     elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
         # macOS configuration
         message(STATUS "Configuring for macOS")
-        set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum OS X deployment version" FORCE)
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum OS X deployment version" FORCE)
 
         # Set universal binary with option variable
         if (TARGET_UNIVERSAL_BINARY)

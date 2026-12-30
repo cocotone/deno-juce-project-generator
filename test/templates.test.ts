@@ -54,6 +54,20 @@ Deno.test("generateJuceCMakeLists should include project configuration", () => {
   assertStringIncludes(content, "FORMATS AU VST3 Standalone");
 });
 
+Deno.test("generateJuceCMakeLists should support Xcode 27", () => {
+  for (const projectType of ["plugin", "gui", "cli"] as const) {
+    const content = generateJuceCMakeLists({ ...sampleConfig, projectType });
+
+    // Xcode 27 rejects deployment targets below 12.0
+    assertStringIncludes(content, 'set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0"');
+    // -ld_classic is applied only to Xcode 15
+    assertStringIncludes(
+      content,
+      'VERSION_GREATER_EQUAL "15.0" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS "16.0"',
+    );
+  }
+});
+
 Deno.test("generateJuceDenoJson should include tasks", () => {
   const content = generateJuceDenoJson();
 
